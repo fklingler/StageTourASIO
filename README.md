@@ -16,7 +16,7 @@ You need Windows and an ASIO driver, preferably the one made for your audio inte
 ## Install
 
 1. Open **r2modman** or the **Thunderstore app**, select **STAGE TOUR** and choose a profile.
-2. Find **StageTourAsio** in the online list and download it with its dependencies.
+2. Find **StageTourASIO** in the online list and download it with its dependencies.
 3. Start the game with **Start modded**.
 
 **Without a mod manager:** install [BepInExPack IL2CPP](https://thunderstore.io/c/stage-tour/p/BepInEx/BepInExPack_IL2CPP/) and [ModSettings](https://thunderstore.io/c/stage-tour/p/sky0matic/ModSettings/). Then download the zip from the [latest release](https://github.com/fklingler/StageTourASIO/releases/latest) and copy its `patchers` and `plugins` folders into the game's `BepInEx` folder.

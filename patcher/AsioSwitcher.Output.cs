@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.InteropServices;
-using static StageTourAsio.Fmod;
+using static StageTourASIO.Fmod;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 /// <summary>Choosing what FMOD plays through, and which driver the microphones come from.</summary>
 internal sealed unsafe partial class AsioSwitcher

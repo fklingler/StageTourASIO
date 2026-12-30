@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 /// <summary>
 /// Waits, on its own thread, for a driver that can't be used now: device unplugged, or a program

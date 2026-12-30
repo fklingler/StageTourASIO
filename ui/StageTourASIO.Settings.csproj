@@ -1,11 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>StageTourAsio</AssemblyName>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>StageTourASIO.Settings</AssemblyName>
     <UsesSettings>true</UsesSettings>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Settings.cs" />
-    <PackageReference Include="BepInEx.Preloader.Core" Version="6.0.0-be.793" />
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.793" />
   </ItemGroup>
 </Project>

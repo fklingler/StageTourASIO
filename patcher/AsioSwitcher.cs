@@ -4,9 +4,9 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using BepInEx.Configuration;
 using BepInEx.Logging;
-using static StageTourAsio.Fmod;
+using static StageTourASIO.Fmod;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 [UnmanagedFunctionPointer(CallingConvention.StdCall)] internal delegate int InitializeFn(IntPtr studio, int maxChannels, uint studioFlags, uint flags, IntPtr extra);
 [UnmanagedFunctionPointer(CallingConvention.StdCall)] internal delegate int SetIntFn(IntPtr system, int value);

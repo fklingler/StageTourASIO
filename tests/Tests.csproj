@@ -11,7 +11,7 @@
   <ItemGroup>
     <Compile Include="Game.cs;Tests.cs" />
     <Reference Include="$(BEPINEX)/BepInEx/core/*.dll" />
-    <Reference Include=".work/ms/StageTour.ModSettings.dll;../patcher/bin/Release/net6.0/StageTourAsio.dll;../ui/bin/Release/net6.0/StageTourAsio.Settings.dll" />
+    <Reference Include=".work/ms/StageTour.ModSettings.dll;../patcher/bin/Release/net6.0/StageTourASIO.dll;../ui/bin/Release/net6.0/StageTourASIO.Settings.dll" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
 </Project>

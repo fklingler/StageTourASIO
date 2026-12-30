@@ -4,9 +4,9 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using BepInEx;
-using static StageTourAsio.Fmod;
+using static StageTourASIO.Fmod;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 /// <summary>Sounds for the Test buttons: a guitar made in code, and playing a recording back.</summary>
 internal static class AudioTest
@@ -57,7 +57,7 @@ internal static class AudioTest
     public static int Play(IntPtr core, float[][] sides, int rate, Func<bool> cancelled)
     {
         // Through a file: that's the one way to load a sound that needs no version-specific structs.
-        string path = Path.Combine(Paths.CachePath, "StageTourAsio.test.wav");
+        string path = Path.Combine(Paths.CachePath, "StageTourASIO.test.wav");
         Directory.CreateDirectory(Paths.CachePath);
         WriteWav(path, sides, rate);
         int r = FMOD5_System_CreateSound(core, Encoding.UTF8.GetBytes(path + "\0"), MODE_LOOP_OFF | MODE_2D | MODE_CREATESAMPLE, IntPtr.Zero, out IntPtr sound);

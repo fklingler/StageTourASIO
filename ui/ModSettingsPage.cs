@@ -6,7 +6,7 @@ using System.Reflection;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 /// <summary>
 /// The optional API of the Mod Settings mod (buttons and extra rows), called by reflection: no

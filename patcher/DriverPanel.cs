@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using BepInEx.Logging;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 /// <summary>
 /// Opens a driver's own control panel, through an extra instance on a separate thread: some drivers

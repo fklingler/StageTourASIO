@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 /// <summary>The few FMOD C functions we need, bound to the game's own fmodstudio library.</summary>
 internal static class Fmod

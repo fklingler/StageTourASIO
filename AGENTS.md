@@ -21,7 +21,7 @@ You need the .NET 8 SDK or newer. No game files are needed.
 dotnet build Package.proj
 ```
 
-This writes `dist/StageTourAsio.zip`, ready for r2modman (Settings > Import local mod) and for Thunderstore.
+This writes `dist/StageTourASIO.zip`, ready for r2modman (Settings > Import local mod) and for Thunderstore.
 
 For a new version, change `version_number` in `thunderstore/manifest.json` (the only place it's written) and add a `## VERSION` section to `thunderstore/CHANGELOG.md`. A version uploaded to Thunderstore can't be edited, so a README fix also needs a new version.
 
@@ -37,8 +37,8 @@ The game plays its sound with FMOD Studio 2.03, which has an ASIO mode the game 
 
 There are two DLLs, because of when they load:
 
-- **`patcher/`** (StageTourAsio.dll) does the work. It's a preloader patcher, since plugins can load after the game has started FMOD.
-- **`ui/`** (StageTourAsio.Settings.dll) is a normal plugin that adds the page in the Mod Settings mod, which can't see patchers. ASIO works without it, from the config file.
+- **`patcher/`** (StageTourASIO.dll) does the work. It's a preloader patcher, since plugins can load after the game has started FMOD.
+- **`ui/`** (StageTourASIO.Settings.dll) is a normal plugin that adds the page in the Mod Settings mod, which can't see patchers. ASIO works without it, from the config file.
 
 They don't reference each other. `Settings.cs` is compiled into both: the config file, and the names of the commands that the page sends to the patcher.
 

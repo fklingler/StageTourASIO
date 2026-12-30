@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Threading;
-using static StageTourAsio.Fmod;
+using static StageTourASIO.Fmod;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 /// <summary>Everything the settings page asks for: applying changes, status, tests, driver panels and the live level.</summary>
 internal sealed unsafe partial class AsioSwitcher

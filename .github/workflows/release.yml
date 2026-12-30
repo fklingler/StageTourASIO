@@ -33,13 +33,13 @@ jobs:
       - name: Build
         run: |
           dotnet build Package.proj
-          mv dist/StageTourAsio.zip "dist/StageTourAsio-$VERSION.zip"
+          mv dist/StageTourASIO.zip "dist/StageTourASIO-$VERSION.zip"
 
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          zip="dist/StageTourAsio-$VERSION.zip"
+          zip="dist/StageTourASIO-$VERSION.zip"
           if gh release view "v$VERSION" > /dev/null 2>&1; then
             # Made by hand, which also starts this workflow. Never replace a file that is already published.
             if [ "$(gh release view "v$VERSION" --json assets --jq '.assets | length')" = 0 ]; then
@@ -52,6 +52,6 @@ jobs:
           fi
           {
             awk -v heading="## $VERSION" '/^## / { inside = ($0 == heading); next } inside' thunderstore/CHANGELOG.md
-            printf '\n## Install\n\nUse r2modman or the Thunderstore app, or download `StageTourAsio-%s.zip` below and follow the [install steps](https://github.com/%s#install).\n' "$VERSION" "$GITHUB_REPOSITORY"
+            printf '\n## Install\n\nUse r2modman or the Thunderstore app, or download `StageTourASIO-%s.zip` below and follow the [install steps](https://github.com/%s#install).\n' "$VERSION" "$GITHUB_REPOSITORY"
           } > notes.md
           gh release create "v$VERSION" "$zip" --target "$GITHUB_SHA" --title "Stage Tour ASIO $VERSION" --notes-file notes.md

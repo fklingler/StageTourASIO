@@ -5,9 +5,9 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using BepInEx.Logging;
-using static StageTourAsio.Fmod;
+using static StageTourASIO.Fmod;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 [UnmanagedFunctionPointer(CallingConvention.StdCall)] internal unsafe delegate int RecordCountFn(IntPtr system, int* count, int* connected);
 [UnmanagedFunctionPointer(CallingConvention.StdCall)] internal unsafe delegate int RecordInfoFn(IntPtr system, int id, byte* name, int nameLen, Guid* guid, int* rate, int* speakerMode, int* channels, uint* state);
@@ -105,7 +105,7 @@ internal sealed unsafe class Microphones
             Marshal.Copy(utf8, 0, (IntPtr)name, n);
             name[n] = 0;
         }
-        // Stable between runs, so the game can remember the choice.
+        // Stable between runs, so the game can remember the choice. Changing this text makes it forget.
         if (guid != null) *guid = new Guid(MD5.HashData(Encoding.UTF8.GetBytes($"StageTourAsio/{_input.Name}/{id}")));
         if (rate != null) *rate = (int)Math.Round(_input.Rate);
         if (speakerMode != null) *speakerMode = 2; // mono

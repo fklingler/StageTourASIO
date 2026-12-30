@@ -1,7 +1,7 @@
 using System;
-using static StageTourAsio.Fmod;
+using static StageTourASIO.Fmod;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 /// <summary>Notices drivers that stop, plays through Windows meanwhile, and goes back when they return.</summary>
 internal sealed unsafe partial class AsioSwitcher

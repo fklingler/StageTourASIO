@@ -1,7 +1,7 @@
 using System;
-using static StageTourAsio.Fmod;
+using static StageTourASIO.Fmod;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 /// <summary>What the game's own calls to FMOD do while the mod is active. Our microphones take ids 0 to Count-1; FMOD's follow.</summary>
 internal sealed unsafe partial class AsioSwitcher

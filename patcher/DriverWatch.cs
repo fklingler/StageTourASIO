@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using BepInEx.Logging;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 /// <summary>
 /// Learns the delay and the real sample rate of the driver FMOD plays through, which FMOD doesn't

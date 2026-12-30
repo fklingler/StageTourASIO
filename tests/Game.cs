@@ -63,8 +63,8 @@ internal static unsafe class Game
         _ = typeof(ModSettings.ModSettingsApi).Assembly; // loaded, so the mod finds it
         NativeLibrary.SetDllImportResolver(typeof(Game).Assembly, (_, _, _) => NativeLibrary.Load(Path.Combine(Dir, @"Game\G_Data\Plugins\x86_64\fmodstudio.dll")));
 
-        for (int i = 0; i < Copies; i++) new StageTourAsio.Patcher().Initialize();
-        var plugin = new StageTourAsio.SettingsPlugin();
+        for (int i = 0; i < Copies; i++) new StageTourASIO.Patcher().Initialize();
+        var plugin = new StageTourASIO.SettingsPlugin();
         plugin.Load();
         _config = plugin.Config;
         _page = ModSettings.TestPage.Build(_config);

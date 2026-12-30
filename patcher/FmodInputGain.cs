@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using static StageTourAsio.Fmod;
+using static StageTourASIO.Fmod;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 /// <summary>
 /// Input volume for microphones FMOD records itself (Input Device on "Same as Output"). FMOD writes

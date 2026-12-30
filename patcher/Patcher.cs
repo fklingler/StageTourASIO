@@ -4,7 +4,7 @@ using BepInEx;
 using BepInEx.Logging;
 using BepInEx.Preloader.Core.Patching;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 /// <summary>
 /// A preloader patcher rather than a plugin: plugins load at the first scene change, which can be

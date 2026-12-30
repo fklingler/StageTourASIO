@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 /// <summary>
 /// Redirects functions a DLL exports by editing its export table, so that GetProcAddress returns our

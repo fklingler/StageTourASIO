@@ -7,7 +7,7 @@ using BepInEx.Configuration;
 using BepInEx.Unity.IL2CPP;
 using Microsoft.Win32;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 /// <summary>
 /// Gives the patcher a page in the Mod Settings mod, which lists the config of every loaded plugin
@@ -31,7 +31,7 @@ public sealed class SettingsPlugin : BasePlugin
     {
         var current = AppDomain.CurrentDomain.GetData(Settings.OutputSlot) as string;
         _command = AppDomain.CurrentDomain.GetData(Settings.CommandSlot) as Action<string, string, Action<string, string>>;
-        if (current == null) Log.LogError("The ASIO patcher is not running: StageTourAsio.dll must be in BepInEx/patchers");
+        if (current == null) Log.LogError("The ASIO patcher is not running: StageTourASIO.dll must be in BepInEx/patchers");
 
         string[] drivers = RegisteredDrivers();
         var settings = new Settings(Config, With(drivers, current), With(drivers, AppDomain.CurrentDomain.GetData(Settings.InputSlot) as string));

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BepInEx.Configuration;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 /// <summary>
 /// The config file, shared by the patcher (which reads it) and the settings plugin (which shows it in
@@ -16,9 +16,9 @@ internal sealed class Settings
     public const string WindowsAudio = "Windows Audio", SameAsOutput = "Same as Output";
 
     /// <summary>AppDomain slots shared by the patcher and the settings plugin, which don't reference each other.</summary>
-    public const string OutputSlot = "StageTourAsio.OutputDevice", InputSlot = "StageTourAsio.InputDevice";
+    public const string OutputSlot = "StageTourASIO.OutputDevice", InputSlot = "StageTourASIO.InputDevice";
     /// <summary>Holds an Action&lt;string, string, Action&lt;string, string&gt;&gt;: command, argument, report(short text, details).</summary>
-    public const string CommandSlot = "StageTourAsio.Command";
+    public const string CommandSlot = "StageTourASIO.Command";
     public const string
         ApplyCommand = "apply",
         StatusCommand = "status",

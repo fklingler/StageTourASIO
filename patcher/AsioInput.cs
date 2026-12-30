@@ -6,7 +6,7 @@ using System.Threading;
 using BepInEx.Logging;
 using Microsoft.Win32;
 
-namespace StageTourAsio;
+namespace StageTourASIO;
 
 /// <summary>
 /// A small ASIO host that captures from one driver, separate from the one FMOD plays through (FMOD
