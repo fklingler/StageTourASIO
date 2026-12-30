@@ -9,6 +9,7 @@ ASIO output and microphones for STAGE TOUR, as a BepInEx 6 (IL2CPP) mod.
 - Keep README.md clear and short. It lists what this mod adds, not what it doesn't do or what the game does by itself. Technical details go here.
 - When a setting changes, update its description in `Settings.cs` and the table in README.md together.
 - If ASIO fails in any way, the game must still have sound.
+- README.md shows the screenshots in `docs/` through full GitHub addresses, as Thunderstore needs. Published versions keep pointing there, so don't rename or delete them.
 - Thunderstore requires the AI disclosure in README.md and in the DLLs (`Directory.Build.props`), and the "AI Generated" category.
 - Don't say something works in the game unless a person has tested it there.
 

@@ -7,6 +7,10 @@ Play STAGE TOUR through your audio interface's ASIO driver, for low delay, and s
 - **Set up in game:** test sound, live microphone level, volumes, and the delay your drivers report. Most changes need no restart.
 - **Automatic fallback:** if an ASIO driver stops, the game carries on through Windows audio and returns to ASIO when it can.
 
+| Output | Input |
+|---|---|
+| ![Status, delay and output settings](https://raw.githubusercontent.com/fklingler/StageTourASIO/main/docs/output.png) | ![Input settings with the live microphone level](https://raw.githubusercontent.com/fklingler/StageTourASIO/main/docs/input.png) |
+
 You need Windows and an ASIO driver, preferably the one made for your audio interface.
 
 ## Set up
