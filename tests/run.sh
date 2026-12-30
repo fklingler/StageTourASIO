@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs the tests on Linux with Wine: tests/run.sh [test name...]. See "Tests" in the README for what it needs.
+# Runs the tests on Linux with Wine: tests/run.sh [test name...]. See "Tests" in AGENTS.md for what it needs.
 set -euo pipefail
 cd "$(dirname "$0")"
 : "${FMOD_DLL:?a 64-bit Windows fmod.dll}" "${BEPINEX:?folder with the Windows BepInEx pack}" "${WIN_DOTNET:?folder with the Windows .NET 6 runtime}" "${MODSETTINGS:?checkout of StageTour-ModSettings}"

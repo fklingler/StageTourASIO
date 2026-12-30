@@ -1,7 +1,7 @@
 {
   "name": "StageTourAsio",
   "version_number": "1.0.0",
-  "website_url": "",
+  "website_url": "https://github.com/fklingler/StageTourASIO",
   "description": "Low-latency ASIO audio for STAGE TOUR: play through your audio interface and sing through any of its inputs. Choose drivers, test sound and see your mic level in game.",
   "dependencies": [
     "BepInEx-BepInExPack_IL2CPP-6.0.794",

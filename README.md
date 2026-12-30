@@ -1,71 +1,62 @@
-# Stage Tour ASIO: source code
+# Stage Tour ASIO
 
-ASIO output and microphones for STAGE TOUR, as a BepInEx 6 (IL2CPP) mod. What it does and how to use it is in [thunderstore/README.md](thunderstore/README.md), the page players see.
+Play STAGE TOUR through your audio interface's ASIO driver, for low delay, and sing through any of its inputs.
 
-Built with AI: the code and documentation were written by Claude (Anthropic).
+- **ASIO output** on the pair of outputs you choose.
+- **ASIO microphones:** each input of your interface can be a microphone in the game. Input and output can use different drivers.
+- **Set up in game:** test sound, live microphone level, volumes, and the delay your drivers report. Most changes need no restart.
+- **Automatic fallback:** if an ASIO driver stops, the game carries on through Windows audio and returns to ASIO when it can.
 
-## Build and release
+You need Windows and an ASIO driver, preferably the one made for your audio interface.
 
-You need the .NET 8 SDK or newer. No game files are needed.
+## Set up
 
-```
-dotnet build Package.proj
-```
+1. Go to **Main menu > Mods > ASIO**, choose your **Output Device** and press **Test Output**. You should hear a guitar: left, right, then both.
+2. If your microphone is on another driver, choose it as **Input Device**.
+3. Leave the screen, or press **Apply Changes**.
+4. Choose your microphone in the game's microphone settings.
+5. Back in Mods > ASIO, sing at your loudest and watch **Mic Level**: it should reach yellow, but not red. Adjust the gain on your interface, or **Input Volume**.
+6. Run the game's audio calibration again.
 
-This writes `dist/StageTourAsio.zip`, ready for r2modman (Settings > Import local mod) and for Thunderstore.
+## Settings
 
-For a new version, change `version_number` in `thunderstore/manifest.json` (the only place it's written) and add a `## VERSION` section to `thunderstore/CHANGELOG.md`. Uploaded versions can't be edited, not even their README.
-
-## How it works
-
-The game plays its sound with FMOD Studio 2.03, which has an ASIO mode the game never turns on. The mod turns it on, and changes what the game's own calls to FMOD do while it's active.
-
-There are two DLLs, because of when they load:
-
-- **`patcher/`** (StageTourAsio.dll) does the work. It's a preloader patcher, since plugins can load after the game has started FMOD.
-- **`ui/`** (StageTourAsio.Settings.dll) is a normal plugin that adds the page in the Mod Settings mod, which can't see patchers. ASIO works without it, from the config file.
-
-They don't reference each other. `Settings.cs` is compiled into both: the config file, and the names of the commands that the page sends to the patcher.
-
-| File in `patcher/` | |
+| Setting | What it does |
 |---|---|
-| `Patcher.cs` | Entry point: loads FMOD and installs the hooks |
-| `ExportHook.cs` | Redirects FMOD's exported functions to ours |
-| `Fmod.cs` | The FMOD functions and structs we use |
-| `AsioSwitcher.cs` | Start and stop, together with the game's FMOD |
-| `AsioSwitcher.Output.cs` | Choosing the output and input drivers |
-| `AsioSwitcher.Hooks.cs` | What the game's calls to FMOD do now |
-| `AsioSwitcher.Page.cs` | What the settings page can ask for |
-| `AsioSwitcher.Reconnect.cs`, `DriverProbe.cs` | Lost drivers |
-| `AsioInput.cs` | Our own ASIO host, for a separate input driver |
-| `Microphones.cs` | Shows its inputs to the game as FMOD microphones |
-| `FmodInputGain.cs` | Input Volume for microphones that FMOD records itself |
-| `DriverWatch.cs` | Delay and real sample rate of the driver FMOD uses |
-| `DriverPanel.cs`, `LevelMeter.cs`, `AudioTest.cs` | Control panels, live level, tests |
+| Enabled | Turns the whole mod on or off |
+| Output Device | ASIO driver for the game's sound, or *Windows Audio* |
+| First Output Channel | 1 plays on outputs 1-2, 3 on outputs 3-4, and so on |
+| Output Volume | 0% to 200% |
+| Output Buffer Size | Smaller means less delay, but can crackle. 0 keeps the game's value. **Needs a game restart** |
+| Output Sample Rate | 0 is the game's rate, normally 48000 Hz. Also changes it for other programs using the driver. **Needs a game restart** |
+| Input Device | ASIO driver for microphones, or *Same as Output* |
+| Input Volume | 0% to 400% |
+| Input To Test | The input that Mic Level and Test Microphone use |
+| Input Buffer Size | Smaller means less delay, but can crackle. 0 uses the driver's own setting. Only for a separate Input Device |
 
-## What we learned about FMOD and ASIO
+**Test Microphone** records you for 4 seconds and plays it back. The **Open Driver Panel** buttons open the driver's own settings, sometimes behind the game: press Alt+Tab.
 
-- Inline hooks on FMOD crash. IL2CPP finds FMOD's functions with GetProcAddress, so changing the export table is enough.
-- While FMOD runs, its output, driver and ASIO channels can be changed; its buffer and sample rate can't.
-- FMOD can report success and still have gone silent: check GetOutput after each change.
-- Turning ASIO on while FMOD runs starts the *first* driver on the PC, before another can be chosen. If that one fails, ASIO stays out of reach until a restart.
-- FMOD runs one ASIO driver at a time, which is why a separate input needs our own host.
-- An ASIO driver drives FMOD's clock. When the clock stands still, the driver is gone.
-- FMOD asks the driver for its own sample rate and doesn't notice a refusal.
-- FMOD doesn't tell a driver's delay, or give access to its instance. All instances of a driver share one method table, so `DriverWatch` replaces `start` there.
-- Unplugging a Behringer FLOW 8 crashes the game with heap corruption (0xc0000374), also without this mod. Probably the game's MIDI input: Minis uses RtMidi, which had such a bug before 6.1.0 (keijiro/jp.keijiro.rtmidi#27).
-- The hooks are called by the game's native code, so no exception may leave them.
-- `Fmod.AdvancedSettings` is laid out for FMOD 2.03. After a game update with another version, check it before changing the version test in `RouteOutputs`.
+## If something is wrong
 
-## Tests
+**Status** says what is in use and what went wrong, with details in the box under the list.
 
-`tests/run.sh` runs the real DLLs under Wine, with a real FMOD library, Mod Settings' real page code and two simulated ASIO drivers. Give it test names to run only those. It takes about 3 minutes and needs Linux with Wine, mingw-w64, the .NET SDK, and these:
+- **No sound:** check First Output Channel, and close other programs that use the driver.
+- **Crackling:** use a larger buffer. Many drivers only follow the size set in their own panel.
+- **Sound too slow or too fast:** the driver is locked to another sample rate. Status says which one to choose.
+- **No microphone after changing Input Device:** choose it again in the game's microphone settings.
+- **ASIO doesn't turn on while the game runs:** restart the game.
 
-| Variable | |
-|---|---|
-| `FMOD_DLL` | A 64-bit Windows `fmod.dll`. Tested with 2.00.22; for another version, also set `FMOD_VERSION`, such as `0x20106` |
-| `BEPINEX` | The unpacked Windows BepInEx 6 IL2CPP pack |
-| `WIN_DOTNET` | The unpacked Windows x64 .NET 6 runtime |
-| `MODSETTINGS` | A checkout of [StageTour-ModSettings](https://github.com/sky0matic/StageTour-ModSettings) |
+[Report a problem on GitHub](https://github.com/fklingler/StageTourASIO/issues), with your `BepInEx/LogOutput.log`.
 
-It registers the two simulated drivers in Wine's registry. The tests can't show how things look in the game, or what real drivers do.
+## Manual install
+
+Install [BepInExPack IL2CPP](https://thunderstore.io/c/stage-tour/p/BepInEx/BepInExPack_IL2CPP/) and [ModSettings](https://thunderstore.io/c/stage-tour/p/sky0matic/ModSettings/), then copy the zip's `patchers` and `plugins` folders into the game's `BepInEx` folder.
+
+## About
+
+Tested on one Windows PC with a Behringer FLOW 8 and Voicemeeter. Reports about other interfaces are welcome.
+
+Built with AI: the code and documentation were written by Claude (Anthropic), directed and tested in the game by a person.
+
+[Source code](https://github.com/fklingler/StageTourASIO), MIT license.
+
+ASIO is a trademark of Steinberg Media Technologies GmbH.

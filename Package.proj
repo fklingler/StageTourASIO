@@ -14,7 +14,7 @@
     <RemoveDir Directories="$(Stage)" />
     <MSBuild Projects="patcher/StageTourAsio.csproj;ui/StageTourAsio.Settings.csproj" Targets="Restore" Properties="Configuration=Release;Pass=Restore" />
     <MSBuild Projects="patcher/StageTourAsio.csproj;ui/StageTourAsio.Settings.csproj" Targets="Rebuild" Properties="Configuration=Release" />
-    <Copy SourceFiles="thunderstore/manifest.json;thunderstore/icon.png;thunderstore/README.md;thunderstore/CHANGELOG.md" DestinationFolder="$(Stage)" />
+    <Copy SourceFiles="README.md;LICENSE;thunderstore/manifest.json;thunderstore/icon.png;thunderstore/CHANGELOG.md" DestinationFolder="$(Stage)" />
     <!-- The patcher only works from BepInEx/patchers; mod managers sort these two folders into place. -->
     <Copy SourceFiles="patcher/bin/Release/net6.0/StageTourAsio.dll" DestinationFolder="$(Stage)patchers" />
     <Copy SourceFiles="ui/bin/Release/net6.0/StageTourAsio.Settings.dll" DestinationFolder="$(Stage)plugins" />
