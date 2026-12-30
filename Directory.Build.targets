@@ -1,0 +1,8 @@
+<Project>
+  <!-- Makes the version available to the code, as BuildInfo.Version. -->
+  <Target Name="WriteBuildInfo" BeforeTargets="CoreCompile" Condition="'$(UsesSettings)' == 'true'">
+    <PropertyGroup><BuildInfoFile>$(IntermediateOutputPath)BuildInfo.g.cs</BuildInfoFile></PropertyGroup>
+    <WriteLinesToFile File="$(BuildInfoFile)" Overwrite="true" WriteOnlyWhenDifferent="true" Lines="internal static class BuildInfo { public const string Version = &quot;$(Version)&quot;%3B }" />
+    <ItemGroup><Compile Include="$(BuildInfoFile)" /></ItemGroup>
+  </Target>
+</Project>

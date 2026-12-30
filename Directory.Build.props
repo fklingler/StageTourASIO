@@ -1,0 +1,22 @@
+<Project>
+  <!-- Shared by both DLLs. The version is only written in thunderstore/manifest.json. -->
+  <PropertyGroup>
+    <ManifestText>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)thunderstore/manifest.json'))</ManifestText>
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($(ManifestText), '(?&lt;="version_number": ")[0-9.]+').Value)</Version>
+    <TargetFramework>net6.0</TargetFramework>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>StageTourAsio</RootNamespace>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <NoWarn>$(NoWarn);NU1603;CA1416</NoWarn>
+    <RestoreAdditionalProjectSources>https://nuget.bepinex.dev/v3/index.json</RestoreAdditionalProjectSources>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
+    <!-- Thunderstore asks for this when AI wrote code. -->
+    <AssemblyMetadata Include="AI_Assisted_Creation" Value="This assembly was created with the assistance of Generative AI." />
+    <AssemblyMetadata Include="AI_Model_Vendor" Value="Anthropic (Claude)" />
+  </ItemGroup>
+</Project>

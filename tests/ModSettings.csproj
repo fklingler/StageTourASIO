@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup><BaseIntermediateOutputPath>.work/obj/ms/</BaseIntermediateOutputPath></PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <AssemblyName>StageTour.ModSettings</AssemblyName>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ModSettingsStub.cs;$(MODSETTINGS)/src/Api.cs;$(MODSETTINGS)/src/Catalog.cs" />
+    <Reference Include="$(BEPINEX)/BepInEx/core/*.dll" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>
