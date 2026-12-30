@@ -27,9 +27,9 @@ For a new version, change `version_number` in `thunderstore/manifest.json` (the 
 
 To publish a version:
 
-1. Push the changes and build the zip.
-2. Create a GitHub release with the tag `vVERSION`, the changelog section as its notes, and the zip attached as `StageTourAsio-VERSION.zip`.
-3. A person uploads the same zip to Thunderstore: community STAGE TOUR, categories Mods, Audio and AI Generated.
+1. Push the changes to `main`.
+2. A person starts the **Release** workflow on GitHub (Actions > Release > Run workflow), or pushes the tag `vVERSION`. It builds the zip and creates the release, with the changelog section as its notes.
+3. A person downloads that zip from the release and uploads it to Thunderstore: community STAGE TOUR, categories Mods, Audio and AI Generated.
 
 ## How it works
 
