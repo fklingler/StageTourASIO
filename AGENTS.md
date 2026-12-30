@@ -23,13 +23,17 @@ dotnet build Package.proj
 
 This writes `dist/StageTourASIO.zip`, ready for r2modman (Settings > Import local mod) and for Thunderstore.
 
-For a new version, change `version_number` in `thunderstore/manifest.json` (the only place it's written) and add a `## VERSION` section to `thunderstore/CHANGELOG.md`. A version uploaded to Thunderstore can't be edited, so a README fix also needs a new version.
+For a new version, change `version_number` in `thunderstore/manifest.json` (the only place it's written) and add a `## VERSION` section to `thunderstore/CHANGELOG.md`.
+
+On Thunderstore, the files of an uploaded version can't be changed. Its README and changelog can be edited on the package's page: make the same change here. Never change `name` in the manifest, not even its capitals: another name is another package, and other capitals are refused.
 
 To publish a version:
 
 1. Push the changes to `main`.
 2. A person starts the **Release** workflow on GitHub (Actions > Release > Run workflow), or pushes the tag `vVERSION`. It builds the zip and creates the release, with the changelog section as its notes.
 3. A person downloads that zip from the release and uploads it to Thunderstore: community STAGE TOUR, categories Mods, Audio and AI Generated.
+
+If Thunderstore rejects an upload with "Invalid submission", a moderator has to review it: ask on [their Discord](https://discord.thunderstore.io/).
 
 ## How it works
 
