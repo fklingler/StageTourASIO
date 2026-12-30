@@ -13,6 +13,14 @@ Play STAGE TOUR through your audio interface's ASIO driver, for low delay, and s
 
 You need Windows and an ASIO driver, preferably the one made for your audio interface.
 
+## Install
+
+1. Open **r2modman** or the **Thunderstore app**, select **STAGE TOUR** and choose a profile.
+2. Find **StageTourAsio** in the online list and download it with its dependencies.
+3. Start the game with **Start modded**.
+
+**Without a mod manager:** install [BepInExPack IL2CPP](https://thunderstore.io/c/stage-tour/p/BepInEx/BepInExPack_IL2CPP/) and [ModSettings](https://thunderstore.io/c/stage-tour/p/sky0matic/ModSettings/). Then download the zip from the [latest release](https://github.com/fklingler/StageTourASIO/releases/latest) and copy its `patchers` and `plugins` folders into the game's `BepInEx` folder.
+
 ## Set up
 
 1. Go to **Main menu > Mods > ASIO**, choose your **Output Device** and press **Test Output**. You should hear a guitar: left, right, then both.
@@ -50,10 +58,6 @@ You need Windows and an ASIO driver, preferably the one made for your audio inte
 - **ASIO doesn't turn on while the game runs:** restart the game.
 
 [Report a problem on GitHub](https://github.com/fklingler/StageTourASIO/issues), with your `BepInEx/LogOutput.log`.
-
-## Manual install
-
-Install [BepInExPack IL2CPP](https://thunderstore.io/c/stage-tour/p/BepInEx/BepInExPack_IL2CPP/) and [ModSettings](https://thunderstore.io/c/stage-tour/p/sky0matic/ModSettings/), then copy the zip's `patchers` and `plugins` folders into the game's `BepInEx` folder.
 
 ## About
 

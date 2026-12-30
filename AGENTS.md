@@ -25,6 +25,12 @@ This writes `dist/StageTourAsio.zip`, ready for r2modman (Settings > Import loca
 
 For a new version, change `version_number` in `thunderstore/manifest.json` (the only place it's written) and add a `## VERSION` section to `thunderstore/CHANGELOG.md`. A version uploaded to Thunderstore can't be edited, so a README fix also needs a new version.
 
+To publish a version:
+
+1. Push the changes and build the zip.
+2. Create a GitHub release with the tag `vVERSION`, the changelog section as its notes, and the zip attached as `StageTourAsio-VERSION.zip`.
+3. A person uploads the same zip to Thunderstore: community STAGE TOUR, categories Mods, Audio and AI Generated.
+
 ## How it works
 
 The game plays its sound with FMOD Studio 2.03, which has an ASIO mode the game never turns on. The mod turns it on, and changes what the game's own calls to FMOD do while it's active.
